@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<script src="view-mode.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOBASUNG® | Artisanal Tea Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#FBF9F5',
+                        surface: '#FFFFFF',
+                        charcoal: '#1A1918',
+                        muted: '#716E68',
+                        boba: '#3C2A21',
+                        borderSubtle: '#E6DFC5'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #FBF9F5; color: #1A1918; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .ui-card { background: #FFFFFF; border: 1px solid #E6DFC5; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ui-card:hover { border-color: #3C2A21; box-shadow: 0 12px 32px -8px rgba(26, 25, 24, 0.08); }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FBF9F5; }
+        ::-webkit-scrollbar-thumb { background: #D6CDB2; border-radius: 3px; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-boba selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-charcoal text-canvas py-2.5 px-4 text-xs font-medium text-center flex items-center justify-center gap-3 tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Central Lab Brew Schedule: Fresh Boba Batch #04 Ready at 3:30 PM • Zero Artificial Syrups</span>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-boba text-canvas flex items-center justify-center font-bold font-mono text-sm tracking-tighter group-hover:bg-black transition-colors">B®</div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold tracking-tight text-lg text-charcoal">BOBASUNG</span>
+                    <span class="text-[10px] font-mono text-muted uppercase tracking-widest -mt-1">Tea Lab</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-muted">
+                <a href="#menu" class="hover:text-charcoal transition-colors">Catalog</a>
+                <a href="#builder" class="hover:text-charcoal transition-colors">Custom Lab</a>
+                <a href="#craft" class="hover:text-charcoal transition-colors">Our Craft</a>
+                <a href="#locations" class="hover:text-charcoal transition-colors">Locations</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openCodeModal()" class="hidden sm:flex items-center gap-2 bg-white border border-borderSubtle text-charcoal px-3.5 py-2 rounded-xl text-xs font-semibold hover:border-boba transition-colors shadow-sm">
+                    <i class="fa-solid fa-code text-boba"></i> View Code
+                </button>
+                <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2.5 bg-boba text-canvas px-4 py-2.5 rounded-xl text-xs font-semibold hover:bg-black transition-colors shadow-sm">
+                    <i class="fa-solid fa-bag-shopping"></i> Bag (<span id="cart-counter">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1">
+        
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-borderSubtle text-xs font-mono text-charcoal shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Central Lab Open • Avg. Pickup Time: 4 mins</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-charcoal">
+                    Artisanal Milk Tea, <br><span class="underline decoration-borderSubtle decoration-4 underline-offset-8">Precision Brewed.</span>
+                </h1>
+                <p class="text-base text-muted max-w-xl leading-relaxed">
+                    Single-origin mountain teas, 90-minute slow-cooked brown sugar obsidian pearls, and organic dairy clouds. Zero artificial powders, zero compromises.
+                </p>
+                <div class="flex flex-wrap gap-3.5 pt-2">
+                    <a href="#menu" class="bg-boba text-canvas px-7 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors shadow-sm inline-flex items-center gap-2">
+                        Explore Catalog <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#builder" class="bg-white border border-borderSubtle text-charcoal px-7 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:border-boba transition-colors shadow-sm">
+                        Custom Lab Builder
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-7 rounded-2xl border border-borderSubtle shadow-sm space-y-6 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-borderSubtle/30 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex justify-between items-center border-b border-borderSubtle pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-flask text-boba"></i>
+                        <span class="font-mono text-xs uppercase font-bold text-charcoal">Active Lab Status</span>
+                    </div>
+                    <span class="font-mono text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-bold">BATCH #04 READY</span>
+                </div>
+                <div class="space-y-4 text-xs font-mono">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                        <span class="text-muted">Tapioca Pearls</span>
+                        <span class="text-charcoal font-semibold">Slow Cooked (18m ago)</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                        <span class="text-muted">Ceylon Tea Steep</span>
+                        <span class="text-charcoal font-semibold">92°C / 4m Extraction</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                        <span class="text-muted">Organic Oat Milk</span>
+                        <span class="text-emerald-600 font-bold">In Stock</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2">
+                        <span class="text-muted">Brix Sweetness Scale</span>
+                        <span class="text-charcoal font-semibold">Customizable (0% - 120%)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Catalog Section -->
+        <section id="menu" class="max-w-7xl mx-auto px-6 py-16 border-t border-borderSubtle">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase text-muted font-semibold tracking-wider">Curated Menu</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-charcoal mt-1">Signature Infusions</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterMenu('all')" id="btn-cat-all" class="px-4 py-2 rounded-xl border border-boba bg-boba text-canvas text-xs font-mono transition-colors">All Teas</button>
+                    <button onclick="filterMenu('signature')" id="btn-cat-signature" class="px-4 py-2 rounded-xl border border-borderSubtle bg-white text-muted text-xs font-mono hover:border-boba transition-colors">Signatures</button>
+                    <button onclick="filterMenu('foam')" id="btn-cat-foam" class="px-4 py-2 rounded-xl border border-borderSubtle bg-white text-muted text-xs font-mono hover:border-boba transition-colors">Cold Foam</button>
+                    <button onclick="filterMenu('fruit')" id="btn-cat-fruit" class="px-4 py-2 rounded-xl border border-borderSubtle bg-white text-muted text-xs font-mono hover:border-boba transition-colors">Fruit Infusions</button>
+                </div>
+            </div>
+
+            <!-- Grid of Drinks -->
+            <div id="drink-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Custom Drink Builder Section -->
+        <section id="builder" class="bg-white border-y border-borderSubtle py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="text-xs font-mono uppercase text-muted tracking-wider">Interactive POS Engine</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-charcoal">Custom Laboratory Builder</h2>
+                    <p class="text-sm text-muted">Configure your exact tea base, sweetness brix, ice levels, and artisanal toppings in real-time.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-5xl mx-auto bg-canvas p-8 rounded-3xl border border-borderSubtle shadow-sm">
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Tea Base Selector -->
+                        <div class="space-y-3">
+                            <label class="text-xs font-mono uppercase font-bold text-charcoal">1. Select Tea Base</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <button onclick="setBuilderOption('base', 'Ceylon Black', 0)" id="opt-base-ceylon" class="p-3.5 rounded-xl border border-boba bg-boba text-canvas text-xs font-semibold text-left transition-all">Ceylon Black</button>
+                                <button onclick="setBuilderOption('base', 'Jasmine Green', 0.50)" id="opt-base-jasmine" class="p-3.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-semibold text-left hover:border-boba transition-all">Jasmine Green</button>
+                                <button onclick="setBuilderOption('base', 'Uji Matcha', 1.00)" id="opt-base-matcha" class="p-3.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-semibold text-left hover:border-boba transition-all">Uji Matcha</button>
+                            </div>
+                        </div>
+
+                        <!-- Sweetness Level -->
+                        <div class="space-y-3">
+                            <label class="text-xs font-mono uppercase font-bold text-charcoal">2. Sweetness (Brix Scale)</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button onclick="setBuilderOption('sweet', '0% (Unsweet)', 0)" id="opt-sweet-0" class="p-2.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-mono text-center hover:border-boba">0%</button>
+                                <button onclick="setBuilderOption('sweet', '50% (Standard)', 0)" id="opt-sweet-50" class="p-2.5 rounded-xl border border-boba bg-boba text-canvas text-xs font-mono text-center">50%</button>
+                                <button onclick="setBuilderOption('sweet', '75% (Sweet)', 0)" id="opt-sweet-75" class="p-2.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-mono text-center hover:border-boba">75%</button>
+                                <button onclick="setBuilderOption('sweet', '100% (Regular)', 0)" id="opt-sweet-100" class="p-2.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-mono text-center hover:border-boba">100%</button>
+                            </div>
+                        </div>
+
+                        <!-- Toppings -->
+                        <div class="space-y-3">
+                            <label class="text-xs font-mono uppercase font-bold text-charcoal">3. Artisanal Toppings (+ $0.75 each)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="toggleTop('Brown Sugar Pearls')" id="top-pearls" class="p-3 rounded-xl border border-boba bg-boba/10 text-charcoal text-xs font-semibold text-left flex justify-between items-center">
+                                    <span>Brown Sugar Pearls</span> <i class="fa-solid fa-check text-boba"></i>
+                                </button>
+                                <button onclick="toggleTop('Salted Cheese Foam')" id="top-foam" class="p-3 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-semibold text-left flex justify-between items-center">
+                                    <span>Salted Cheese Foam</span> <i class="fa-solid fa-plus text-muted"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Builder Summary Card -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-borderSubtle shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="font-extrabold text-base text-charcoal border-b border-borderSubtle pb-3">Custom Drink Summary</h3>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between"><span class="text-muted">Base:</span> <span id="summary-base" class="font-bold text-charcoal">Ceylon Black</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Sweetness:</span> <span id="summary-sweet" class="font-bold text-charcoal">50% (Standard)</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Ice:</span> <span class="font-bold text-charcoal">Regular Ice</span></div>
+                                <div class="flex justify-between"><span class="text-muted">Toppings:</span> <span id="summary-tops" class="font-bold text-charcoal">Brown Sugar Pearls</span></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-4 border-t border-borderSubtle">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-mono uppercase text-muted font-bold">Total Price</span>
+                                <span id="summary-price" class="font-mono text-2xl font-extrabold text-charcoal">$5.75</span>
+                            </div>
+                            <button onclick="addCustomDrinkToCart()" class="w-full bg-boba text-canvas py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors shadow-sm">
+                                Add Custom Drink to Bag
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="craft" class="bg-charcoal text-canvas py-14 border-t border-borderSubtle">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-gray-400">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-canvas text-charcoal flex items-center justify-center font-bold font-mono text-xs">B®</div>
+                <span class="font-bold text-white">BOBASUNG ARTISANAL TEA LAB INC.</span>
+            </div>
+            <p>&copy; 2026 Bobasung Tea Lab. All rights reserved. Precision brewed in Quezon City.</p>
+            <div id="locations" class="flex gap-6 font-mono">
+                <span>System Status: 100% Operational</span>
+                <span>Latency: 12ms</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Code Viewer Modal -->
+    <div id="code-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-[#0F1117] w-full max-w-5xl h-[85vh] rounded-2xl border border-gray-800 flex flex-col overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="bg-[#161922] px-6 py-4 border-b border-gray-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                    </div>
+                    <span class="text-xs font-mono text-gray-300 ml-2">bobasung-production-source / workspace</span>
+                </div>
+                <!-- Language Tabs -->
+                <div class="flex items-center bg-[#0F1117] p-1 rounded-lg border border-gray-800 text-xs font-mono">
+                    <button onclick="switchCodeTab('html')" id="tab-btn-html" class="px-4 py-1.5 rounded bg-blue-600 text-white font-medium transition-colors">HTML</button>
+                    <button onclick="switchCodeTab('css')" id="tab-btn-css" class="px-4 py-1.5 rounded text-gray-400 hover:text-white transition-colors">CSS</button>
+                    <button onclick="switchCodeTab('js')" id="tab-btn-js" class="px-4 py-1.5 rounded text-gray-400 hover:text-white transition-colors">JavaScript</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="copyCurrentCode()" class="bg-gray-800 text-gray-200 px-3 py-1.5 rounded-lg text-xs font-mono hover:bg-gray-700 transition-colors">
+                        <i class="fa-solid fa-copy mr-1"></i> Copy Code
+                    </button>
+                    <button onclick="toggleCodeModal(false)" class="text-gray-400 hover:text-white p-2">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Code Content Viewer -->
+            <div class="flex-1 overflow-auto p-6 font-mono text-xs leading-relaxed text-gray-300 bg-[#0F1117]">
+                <pre><code id="code-viewer-content"></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-over Shopping Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex justify-end transition-opacity">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-borderSubtle flex justify-between items-center bg-canvas">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-boba"></i>
+                    <span class="font-extrabold text-base">Your Order Bag</span>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="text-muted hover:text-charcoal p-2">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-gray-100">
+                <!-- Cart items populated via JS -->
+            </div>
+
+            <div class="p-6 bg-canvas border-t border-borderSubtle space-y-4">
+                <div class="space-y-2 text-xs font-mono">
+                    <div class="flex justify-between text-muted"><span>Subtotal</span> <span id="cart-subtotal">$0.00</span></div>
+                    <div class="flex justify-between text-muted"><span>Lab Preparation Fee</span> <span>$0.00</span></div>
+                    <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-borderSubtle"><span>Total Amount</span> <span id="cart-total">$0.00</span></div>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full bg-boba text-canvas py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors shadow-sm">
+                    Proceed to Secure Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="notification-toast" class="fixed bottom-6 right-6 z-50 bg-charcoal text-canvas px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 font-mono text-xs">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">Item successfully added to bag</span>
+    </div>
+
+    <!-- Application JavaScript Bundle -->
+    <script>
+        // Catalog Database
+        const DRINKS = [
+            { id: 'sig-01', name: 'Obsidian Pearl Milk Tea', category: 'signature', price: 5.75, cal: 340, desc: 'Ceylon black tea brewed with organic milk and 90-min slow cooked tapioca pearls.', img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80' },
+            { id: 'sig-02', name: 'Taro Cloud Velvet', category: 'signature', price: 6.25, cal: 310, desc: 'Steamed purple taro root, Jasmine green tea base, topped with salted cream foam.', img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80' },
+            { id: 'foam-01', name: 'Uji Matcha Salted Foam', category: 'foam', price: 6.50, cal: 280, desc: 'First-harvest ceremonial grade matcha from Uji, Kyoto capped with rich dairy foam.', img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80' },
+            { id: 'fruit-01', name: 'Jasmine White Peach Sparkler', category: 'fruit', price: 5.95, cal: 190, desc: 'Cold-brewed High Mountain Jasmine tea infused with crushed organic white peach.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80' },
+            { id: 'sig-03', name: 'Roasted Oolong Brown Sugar', category: 'signature', price: 5.90, cal: 320, desc: 'Deep-fired rock oolong infused with caramelized Okinawan dark brown sugar.', img: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80' },
+            { id: 'fruit-02', name: 'Ruby Lychee Rose Infusion', category: 'fruit', price: 6.10, cal: 210, desc: 'Red rose petal tea paired with fresh succulent lychee pulp and crystal boba.', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+        let currentCodeTab = 'html';
+
+        // Builder State
+        let builder = {
+            base: 'Ceylon Black',
+            basePrice: 0,
+            sweet: '50% (Standard)',
+            toppings: ['Brown Sugar Pearls']
+        };
+
+        // Initialize application on load
+        window.onload = function() {
+            renderMenu('all');
+            updateCartUI();
+        };
+
+        // Render Drinks Catalog
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('drink-grid');
+            const filtered = filter === 'all' ? DRINKS : DRINKS.filter(d => d.category === filter);
+            
+            grid.innerHTML = filtered.map(d => `
+                <div class="ui-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="h-52 overflow-hidden bg-gray-100 relative group">
+                        <img src="${d.img}" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/FBF9F5/3C2A21?text=Bobasung+Tea'">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider text-charcoal border border-borderSubtle">${d.category}</span>
+                    </div>
+                    <div class="p-6 space-y-2.5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-sm text-charcoal">${d.name}</h3>
+                            <span class="font-mono text-xs text-muted">${d.cal} cal</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed">${d.desc}</p>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between border-t border-gray-100 mt-2">
+                        <span class="font-mono font-bold text-base text-charcoal">$${d.price.toFixed(2)}</span>
+                        <button onclick="addToCart('${d.name}', ${d.price})" class="bg-white border border-boba text-boba px-4 py-2 rounded-xl text-xs font-semibold hover:bg-boba hover:text-canvas transition-colors shadow-sm">
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(cat) {
+            currentFilter = cat;
+            ['all', 'signature', 'foam', 'fruit'].forEach(c => {
+                const btn = document.getElementById(`btn-cat-${c}`);
+                if (c === cat) {
+                    btn.className = "px-4 py-2 rounded-xl border border-boba bg-boba text-canvas text-xs font-mono transition-colors";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl border border-borderSubtle bg-white text-muted text-xs font-mono hover:border-boba transition-colors";
+                }
+            });
+            renderMenu(cat);
+        }
+
+        // Cart Management
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1, type: 'Standard' });
+            }
+            updateCartUI();
+            showToast(`Added ${name} to bag`);
+            toggleCartDrawer(true);
+        }
+
+        function addCustomDrinkToCart() {
+            let total = 5.00 + builder.basePrice + (builder.toppings.length * 0.75);
+            let name = `Custom ${builder.base} (${builder.sweet})`;
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price: total, qty: 1, type: 'Custom Lab' });
+            }
+            updateCartUI();
+            showToast(`Added Custom Lab drink to bag`);
+            toggleCartDrawer(true);
+        }
+
+        function updateCartQty(idx, change) {
+            cart[idx].qty += change;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-counter').innerText = totalQty;
+            const container = document.getElementById('cart-items-container');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-16 text-muted text-xs font-mono">Your order bag is currently empty.</div>`;
+                document.getElementById('cart-subtotal').innerText = '$0.00';
+                document.getElementById('cart-total').innerText = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                subtotal += (item.price * item.qty);
+                return `
+                    <div class="flex justify-between items-center py-3">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-xs text-charcoal">${item.name}</h4>
+                            <span class="text-[10px] font-mono text-muted">$${item.price.toFixed(2)} each</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center border border-borderSubtle rounded-lg bg-canvas">
+                                <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-1 text-muted hover:text-charcoal">-</button>
+                                <span class="px-2 text-xs font-mono font-bold">${item.qty}</span>
+                                <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-1 text-muted hover:text-charcoal">+</button>
+                            </div>
+                            <span class="font-mono text-xs font-bold w-14 text-right">$${(item.price * item.qty).toFixed(2)}</span>
+                            <button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-red-600 text-xs p-1"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            showToast('Order submitted to Central Lab! Preparing batch #05.');
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer(false);
+        }
+
+        // Builder Logic
+        function setBuilderOption(type, val, priceInc) {
+            if (type === 'base') {
+                builder.base = val;
+                builder.basePrice = priceInc;
+                ['ceylon', 'jasmine', 'matcha'].forEach(b => {
+                    const el = document.getElementById(`opt-base-${b}`);
+                    if (el) {
+                        if (b === val.toLowerCase().split(' ')[0]) {
+                            el.className = "p-3.5 rounded-xl border border-boba bg-boba text-canvas text-xs font-semibold text-left transition-all";
+                        } else {
+                            el.className = "p-3.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-semibold text-left hover:border-boba transition-all";
+                        }
+                    }
+                });
+                document.getElementById('summary-base').innerText = val;
+            } else if (type === 'sweet') {
+                builder.sweet = val;
+                ['0', '50', '75', '100'].forEach(s => {
+                    const el = document.getElementById(`opt-sweet-${s}`);
+                    if (el) {
+                        if (val.includes(s + '%')) {
+                            el.className = "p-2.5 rounded-xl border border-boba bg-boba text-canvas text-xs font-mono text-center";
+                        } else {
+                            el.className = "p-2.5 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-mono text-center hover:border-boba";
+                        }
+                    }
+                });
+                document.getElementById('summary-sweet').innerText = val;
+            }
+            updateBuilderPrice();
+        }
+
+        function toggleTop(topName) {
+            const idx = builder.toppings.indexOf(topName);
+            const btnEl = topName === 'Brown Sugar Pearls' ? document.getElementById('top-pearls') : document.getElementById('top-foam');
+            
+            if (idx > -1) {
+                builder.toppings.splice(idx, 1);
+                if (btnEl) {
+                    btnEl.className = "p-3 rounded-xl border border-borderSubtle bg-white text-charcoal text-xs font-semibold text-left flex justify-between items-center";
+                    btnEl.querySelector('i').className = "fa-solid fa-plus text-muted";
+                }
+            } else {
+                builder.toppings.push(topName);
+                if (btnEl) {
+                    btnEl.className = "p-3 rounded-xl border border-boba bg-boba/10 text-charcoal text-xs font-semibold text-left flex justify-between items-center";
+                    btnEl.querySelector('i').className = "fa-solid fa-check text-boba";
+                }
+            }
+            document.getElementById('summary-tops').innerText = builder.toppings.length > 0 ? builder.toppings.join(', ') : 'None';
+            updateBuilderPrice();
+        }
+
+        function updateBuilderPrice() {
+            let total = 5.00 + builder.basePrice + (builder.toppings.length * 0.75);
+            document.getElementById('summary-price').innerText = `$${total.toFixed(2)}`;
+        }
+
+        // Toast Notification Helper
+        function showToast(msg) {
+            const toast = document.getElementById('notification-toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Code Modal Logic
+        function openCodeModal() {
+            document.getElementById('code-modal').classList.remove('hidden');
+            switchCodeTab('html');
+        }
+
+        function toggleCodeModal(open) {
+            const modal = document.getElementById('code-modal');
+            if (open) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function switchCodeTab(tab) {
+            currentCodeTab = tab;
+            ['html', 'css', 'js'].forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.className = "px-4 py-1.5 rounded bg-blue-600 text-white font-medium transition-colors";
+                } else {
+                    btn.className = "px-4 py-1.5 rounded text-gray-400 hover:text-white transition-colors";
+                }
+            });
+
+            const codeContainer = document.getElementById('code-viewer-content');
+            if (tab === 'html') {
+                codeContainer.textContent = document.documentElement.outerHTML;
+            } else if (tab === 'css') {
+                codeContainer.textContent = `/* Bobasung Design Tokens & Custom CSS */
+body { 
+    background-color: #FBF9F5; 
+    color: #1A1918; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+.ui-card { 
+    background: #FFFFFF; 
+    border: 1px solid #E6DFC5; 
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.ui-card:hover { 
+    border-color: #3C2A21; 
+    box-shadow: 0 12px 32px -8px rgba(26, 25, 24, 0.08); 
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FBF9F5; }
+::-webkit-scrollbar-thumb { background: #D6CDB2; border-radius: 3px; }`;
+            } else if (tab === 'js') {
+                codeContainer.textContent = `// Bobasung POS & Catalog Engine
+const DRINKS = [
+    { id: 'sig-01', name: 'Obsidian Pearl Milk Tea', category: 'signature', price: 5.75, cal: 340 },
+    { id: 'sig-02', name: 'Taro Cloud Velvet', category: 'signature', price: 6.25, cal: 310 },
+    { id: 'foam-01', name: 'Uji Matcha Salted Foam', category: 'foam', price: 6.50, cal: 280 }
+];
+
+let cart = [];
+function addToCart(name, price) {
+    cart.push({ name, price, qty: 1 });
+    updateCartUI();
+}`;
+            }
+        }
+
+        function copyCurrentCode() {
+            const codeText = document.getElementById('code-viewer-content').textContent;
+            document.execCommand('copy');
+            showToast(`Copied ${currentCodeTab.toUpperCase()} source code to clipboard`);
+        }
+    </script>
+</body>
+</html>
